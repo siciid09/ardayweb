@@ -4,14 +4,15 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged, User } from "firebase/auth";
+import { startWaafiPayment, claimReferralReward, normaliseSomaliPhone, PlanId } from "@/lib/functions";
 import { 
   collection, query, where, getDocs, doc, runTransaction, 
-  onSnapshot, serverTimestamp, getDoc, updateDoc, addDoc
+  onSnapshot, serverTimestamp, getDoc
 } from "firebase/firestore";
 import { 
   ShieldCheck, Unlock, AlertCircle, CheckCircle2, 
   ArrowLeft, Copy, Share2, Award, Loader2, Lock,
-  Phone, CreditCard, Banknote
+  Phone, CreditCard
 } from "lucide-react";
 
 export default function UpgradePage() {
@@ -21,9 +22,9 @@ export default function UpgradePage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [mode, setMode] = useState<"loading" | "free" | "paid">("loading");
   
-  // Updated to strings to match your DB ("2" and "22000")
-  const [price, setPrice] = useState<string>("2");
-  const [slshPrice, setSlshPrice] = useState<string>("22000");
+  // Prices come from configs/pricing (the same doc the server charges from).
+  const [prices, setPrices] = useState<Record<PlanId, number>>({ monthly: 0.7, yearly: 1.5, lifetime: 25 });
+  const [plan, setPlan] = useState<PlanId>("monthly");
 
   // --- REFERRAL (FREE) STATE ---
   const [myCustomId, setMyCustomId] = useState("Loading...");
@@ -71,8 +72,7 @@ export default function UpgradePage() {
 
         // C. Check FREE vs PAID logic (Just like the app)
         let determinedMode: "free" | "paid" = "paid";
-        let fetchedPrice = "2";
-        let fetchedSlsh = "22000";
+        const fetchedPrices: Record<PlanId, number> = { monthly: 0.7, yearly: 1.5, lifetime: 25 };
 
         try {
           // --- REAL DB FETCH: collection "payment", document "2Ht3oVzdSAv77UzmMXax" ---
@@ -80,12 +80,18 @@ export default function UpgradePage() {
           
           if (pricingSnap.exists()) {
              const pData = pricingSnap.data();
-             
-             if (pData.dollar) fetchedPrice = pData.dollar;
-             if (pData.slsh) fetchedSlsh = pData.slsh;
-             
              // If you ever add a "payment_mode" field to this document to make the whole app free
              if (pData.payment_mode === "free") determinedMode = "free";
+          }
+
+          // Real prices: configs/pricing (same as the app and the payment server)
+          const cfgSnap = await getDoc(doc(db, "configs", "pricing"));
+          if (cfgSnap.exists()) {
+             const c = cfgSnap.data();
+             (["monthly", "yearly", "lifetime"] as PlanId[]).forEach((k) => {
+               const n = typeof c[k] === "string" ? parseFloat(c[k]) : c[k];
+               if (typeof n === "number" && n > 0) fetchedPrices[k] = n;
+             });
           }
 
           // Check Region (Overrides global if free)
@@ -107,8 +113,7 @@ export default function UpgradePage() {
            console.error("Error fetching pricing details", e);
         }
 
-        setPrice(fetchedPrice);
-        setSlshPrice(fetchedSlsh);
+        setPrices(fetchedPrices);
         setMode(determinedMode);
 
         return () => unsubscribeProgress();
@@ -189,7 +194,8 @@ export default function UpgradePage() {
     setRefMessage(null);
     try {
       if (slots.length < 10) throw new Error("Wali maadan buuxin 10-ka boos!");
-      await updateDoc(doc(db, "users", currentUser.uid), { isPremium: true, premiumSource: "hunter_referral" });
+      // The server re-checks the friends and turns Premium on (students can't write it themselves).
+      await claimReferralReward();
       localStorage.setItem("cached_isPremium", "true");
       setRefMessage({ text: "Hambalyo! Waxaad hadda tahay Premium!", type: "success" });
       setTimeout(() => router.push("/"), 2000);
@@ -207,21 +213,29 @@ export default function UpgradePage() {
   const handlePaymentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser || !paymentPhone.trim()) return;
+    const phone = normaliseSomaliPhone(paymentPhone);
+    if (!/^25[23]\d{7,10}$/.test(phone)) {
+      setPayMessage({ text: "Fadlan geli lambar sax ah (tusaale: 063 XXX XXXX).", type: "error" });
+      return;
+    }
     setIsSubmittingPayment(true);
-    setPayMessage(null);
+    setPayMessage({ text: "Fiiri taleefankaaga oo geli PIN-ka si aad u oggolaato lacag-bixinta…", type: "success" });
 
     try {
-      await addDoc(collection(db, "payment_requests"), {
-         uid: currentUser.uid,
-         phone: paymentPhone,
-         amount: price, // Now saves the "2" string correctly
-         status: "pending",
-         timestamp: serverTimestamp(),
-      });
-      setPayMessage({ text: "Dalabkaaga waa la diray. Dib ayaan kaaga soo xaqiijin doonaa.", type: "success" });
-      setPaymentPhone("");
+      // WaafiPay (EVC Plus, ZAAD, Sahal…): the price is set on the server, never here.
+      const res = await startWaafiPayment(plan, phone);
+      if (res.status === "approved") {
+        localStorage.setItem("cached_isPremium", "true");
+        setPayMessage({ text: "Hambalyo! Waxaad hadda tahay Premium!", type: "success" });
+        setPaymentPhone("");
+        setTimeout(() => router.push("/"), 2000);
+      } else if (res.status === "unconfirmed") {
+        setPayMessage({ text: res.message || "Lacag-bixintaada waa la hubinayaa.", type: "success" });
+      } else {
+        setPayMessage({ text: res.message || "Lacag-bixintu ma dhammaan. Fadlan mar kale isku day.", type: "error" });
+      }
     } catch (error: any) {
-      setPayMessage({ text: "Cillad ayaa dhacday. Fadlan isku day markale.", type: "error" });
+      setPayMessage({ text: error?.message || "Cillad ayaa dhacday. Fadlan isku day markale.", type: "error" });
     } finally {
       setIsSubmittingPayment(false);
     }
@@ -268,31 +282,27 @@ export default function UpgradePage() {
             <h2 className="text-2xl font-black text-white text-center mb-2">Bixi Isdiiwaangelinta</h2>
             <p className="text-white/70 text-center mb-6 text-sm">Fadlan bixi lacagta isdiiwaangelinta si aad u hesho dhammaan adeegyada.</p>
             
-            <div className="bg-black/20 border border-white/5 p-4 rounded-2xl mb-6">
-               <div className="flex justify-between items-center mb-4">
-                  <span className="text-white/60 font-bold">Qiimaha:</span>
-                  <div className="text-right">
-                    <span className="text-2xl font-black text-green-400">${price}</span>
-                    <span className="text-sm font-bold text-white/50 ml-2">({slshPrice} SLSH)</span>
-                  </div>
-               </div>
-               <hr className="border-white/10 my-3" />
-               <p className="text-xs text-white/50 font-bold mb-3 uppercase tracking-wider">Ku dir lacagta adoo garaacaya:</p>
-               <div className="space-y-3">
-                 <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
-                    <span className="text-blue-300 font-bold flex items-center"><Banknote className="w-4 h-4 mr-2"/> Zaad / Sahal:</span> 
-                    <span className="font-mono font-black text-white tracking-widest">
-                      *880*0633227084*{price}#
-                    </span>
-                 </div>
-                 <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
-                    <span className="text-yellow-400 font-bold flex items-center"><Banknote className="w-4 h-4 mr-2"/> EVC Plus:</span> 
-                    <span className="font-mono font-black text-white tracking-widest">
-                      *712*0633227084*{price}#
-                    </span>
-                 </div>
-               </div>
+            <div className="grid grid-cols-3 gap-2 mb-6">
+              {([
+                ["monthly", "Bil"],
+                ["yearly", "Sannad"],
+                ["lifetime", "Weligaa"],
+              ] as [PlanId, string][]).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setPlan(id)}
+                  disabled={isSubmittingPayment}
+                  className={`p-3 rounded-2xl border text-center transition-all ${
+                    plan === id ? "bg-blue-600/30 border-blue-400" : "bg-black/20 border-white/10 hover:border-white/30"
+                  }`}
+                >
+                  <span className="block text-xs font-bold text-white/60">{label}</span>
+                  <span className="block text-xl font-black text-green-400">${prices[id]}</span>
+                </button>
+              ))}
             </div>
+            <p className="text-xs text-white/50 text-center mb-4">EVC Plus · ZAAD · Sahal · eDahab — waxaad PIN-ka ku gelin doontaa taleefankaaga.</p>
 
             <form onSubmit={handlePaymentSubmit} className="space-y-4">
                <div>
@@ -304,7 +314,9 @@ export default function UpgradePage() {
                       value={paymentPhone} 
                       onChange={e=>setPaymentPhone(e.target.value)} 
                       required 
-                      placeholder="Tusaale: 063XXXXXXX" 
+                      placeholder="Tusaale: 063XXXXXXX"
+                      inputMode="tel"
+                      disabled={isSubmittingPayment} 
                       className="w-full pl-11 pr-4 py-4 bg-black/30 border border-white/10 rounded-2xl text-white font-bold placeholder:text-white/30 focus:ring-2 focus:ring-blue-500 outline-none" 
                     />
                   </div>
@@ -314,7 +326,7 @@ export default function UpgradePage() {
                   disabled={isSubmittingPayment || !paymentPhone.trim()} 
                   className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl font-black text-lg flex items-center justify-center transition-all disabled:opacity-50"
                >
-                  {isSubmittingPayment ? <Loader2 className="w-6 h-6 animate-spin" /> : "Xaqiiji Bixinta"}
+                  {isSubmittingPayment ? <Loader2 className="w-6 h-6 animate-spin" /> : `Bixi $${prices[plan]}`}
                </button>
             </form>
 
@@ -428,4 +440,4 @@ export default function UpgradePage() {
       </div>
     </div>
   );
-}
+}

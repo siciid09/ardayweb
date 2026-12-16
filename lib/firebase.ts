@@ -14,9 +14,9 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase only if it hasn't been initialized yet (prevents Next.js hot-reload errors)
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+export const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 // Export the services so you can use them anywhere in your app
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export const storage = getStorage(app);
+export const storage = getStorage(app);

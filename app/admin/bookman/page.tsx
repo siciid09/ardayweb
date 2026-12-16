@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { auth, db } from "@/lib/firebase"; // Adjust path if needed
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { uploadFile } from "@/lib/upload";
 import { 
   collection, getDocs, addDoc, updateDoc, deleteDoc, 
   doc, serverTimestamp, query, orderBy, getDoc
@@ -99,12 +99,8 @@ export default function BookManagementPage() {
   // ==========================================
   // 3. CRUD OPERATIONS
   // ==========================================
-  const uploadToStorage = async (file: File, folder: string) => {
-    const storage = getStorage();
-    const fileRef = ref(storage, `${folder}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '')}`);
-    await uploadBytes(fileRef, file);
-    return await getDownloadURL(fileRef);
-  };
+  // Uploads go to Cloudflare R2 (folder is picked from the file type).
+  const uploadToStorage = async (file: File, _folder: string) => uploadFile(file, file.name);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -408,4 +404,4 @@ export default function BookManagementPage() {
       </main>
     </div>
   );
-}
+}

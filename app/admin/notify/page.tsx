@@ -1,5 +1,6 @@
 "use client";
 
+import { authFetch } from "@/lib/authFetch";
 import { useState, useEffect } from "react";
 import { auth, db } from "../../../lib/firebase"; // Make sure this points to your client config
 import { doc, getDoc } from "firebase/firestore";
@@ -64,7 +65,7 @@ export default function AdminNotifyPage() {
 
     try {
       // Calls our custom Next.js API route instead of a Cloud Function
-      const response = await fetch('/api/admin/notify', {
+      const response = await authFetch('/api/admin/notify', {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -213,4 +214,4 @@ export default function AdminNotifyPage() {
       </main>
     </div>
   );
-}
+}

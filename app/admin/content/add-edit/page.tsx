@@ -2,7 +2,7 @@
 
 import { auth, db } from "@/lib/firebase"; 
 import { onAuthStateChanged } from "firebase/auth";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { uploadFile } from "@/lib/upload";
 import { collection, addDoc, doc, getDoc, updateDoc, getDocs, serverTimestamp, query, where } from "firebase/firestore";
 import { 
   ArrowLeft, FileType, CheckCircle2, 
@@ -211,12 +211,8 @@ function AddEditContentForm() {
     }
   };
 
-  const uploadFileToStorage = async (file: File, folder: string) => {
-    const storage = getStorage();
-    const storageRef = ref(storage, `${folder}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '')}`);
-    await uploadBytes(storageRef, file);
-    return await getDownloadURL(storageRef);
-  };
+  // Uploads go to Cloudflare R2 (folder is picked from the file type).
+  const uploadFileToStorage = async (file: File, _folder: string) => uploadFile(file, file.name);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

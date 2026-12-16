@@ -1,12 +1,13 @@
 "use client";
 
+import { claimReferralReward } from "@/lib/functions";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { 
   collection, query, where, getDocs, doc, runTransaction, 
-  onSnapshot, serverTimestamp, getDoc, updateDoc
+  onSnapshot, serverTimestamp, getDoc
 } from "firebase/firestore";
 import { 
   ShieldCheck, Unlock, AlertCircle, CheckCircle2, 
@@ -152,11 +153,8 @@ export default function ReferralPage() {
         throw new Error("Wali maadan buuxin 10-ka boos!");
       }
 
-      const userRef = doc(db, "users", currentUser.uid);
-      await updateDoc(userRef, {
-        isPremium: true,
-        premiumSource: "hunter_referral"
-      });
+      // The server re-checks the friends and turns Premium on (students can't write it themselves).
+      await claimReferralReward();
 
       // Local storage cache to mimic the app
       localStorage.setItem("cached_isPremium", "true");
@@ -292,4 +290,4 @@ export default function ReferralPage() {
       </div>
     </div>
   );
-}
+}

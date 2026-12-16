@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebaseAdmin"; // <-- Uses the new auto-initialized DB!
 import { getAuth } from "firebase-admin/auth";
 import { FieldValue } from "firebase-admin/firestore";
+import { ADMIN_ROLES } from "@/lib/apiAuth";
 
 export async function POST(req: Request) {
   try {
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
     // 4. Verify Admin Role (Must be hoadmin or reagent to upload content)
     const requesterDoc = await db.collection("users").doc(decodedToken.uid).get();
     const role = requesterDoc.data()?.role;
-    if (role !== "hoadmin" && role !== "reagent") {
+    if (!ADMIN_ROLES.includes(String(role || "").trim().toLowerCase())) {
       return NextResponse.json({ error: "Forbidden. Content upload requires admin rights." }, { status: 403 });
     }
 
@@ -107,4 +108,4 @@ export async function POST(req: Request) {
     console.error("Bulk Import Error:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
-}
+}

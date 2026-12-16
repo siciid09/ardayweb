@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { uploadFile } from "@/lib/upload";
 
 interface MetadataFormProps {
   pdfBlob: Blob | null;
@@ -31,22 +31,16 @@ const REGIONS = ['Somaliland', 'Somalia', 'Puntland', 'Ethiopia', 'Banaadir'];
     e.preventDefault();
     setIsUploading(true);
     try {
-      const storage = getStorage();
-      
       // 1. Upload the PDF Blob from Section 1
       let finalPdfUrl = "";
       if (pdfBlob) {
-        const pdfRef = ref(storage, `processed_pdfs/${Date.now()}_upload.pdf`);
-        await uploadBytes(pdfRef, pdfBlob);
-        finalPdfUrl = await getDownloadURL(pdfRef);
+        finalPdfUrl = await uploadFile(pdfBlob, "upload.pdf", "pdf");
       }
 
       // 2. Upload Cover Image (Section 2)
       let finalCoverUrl = "";
       if (coverImage) {
-        const coverRef = ref(storage, `covers/${Date.now()}_cover.jpg`);
-        await uploadBytes(coverRef, coverImage);
-        finalCoverUrl = await getDownloadURL(coverRef);
+        finalCoverUrl = await uploadFile(coverImage, coverImage.name || "cover.jpg", "images");
       }
 
       // 3. Save to Firestore
@@ -176,4 +170,4 @@ function SuccessDisplay() {
       <p className="text-emerald-600 font-bold text-xl">The content is now live on ArdayCaawiye.</p>
     </div>
   );
-}
+}

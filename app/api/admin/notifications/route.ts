@@ -1,10 +1,13 @@
 export const dynamic = "force-dynamic";
 import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
+import { requireAdmin } from '@/lib/apiAuth';
 
 // GET: Fetch the 50 most recent notifications
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const who = await requireAdmin(req);
+    if (who instanceof NextResponse) return who;
     if (!adminDb) return NextResponse.json({ error: "Database not initialized" }, { status: 500 });
 
     const snapshot = await adminDb.collection('notifications')
@@ -30,6 +33,8 @@ export async function GET() {
 // DELETE: Fast delete a notification by ID
 export async function DELETE(req: Request) {
   try {
+    const who = await requireAdmin(req);
+    if (who instanceof NextResponse) return who;
     if (!adminDb) return NextResponse.json({ error: "Database not initialized" }, { status: 500 });
 
     // Grab the ID from the URL (e.g., /api/admin/notifications?id=12345)
@@ -46,4 +51,4 @@ export async function DELETE(req: Request) {
     console.error("Delete error:", error);
     return NextResponse.json({ error: "Failed to delete" }, { status: 500 });
   }
-}
+}

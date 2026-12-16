@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse, NextRequest } from 'next/server';
 import { adminDb, adminMessaging } from '@/lib/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore'; // Safe import
+import { requireAdmin } from '@/lib/apiAuth';
 
 export async function POST(request: NextRequest) {
   try {
@@ -13,6 +14,10 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Only admins may broadcast to every student.
+    const who = await requireAdmin(request);
+    if (who instanceof NextResponse) return who;
 
     const body = await request.json();
     const { title, messageBody, topic } = body;
@@ -57,4 +62,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
+}

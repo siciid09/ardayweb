@@ -1,5 +1,6 @@
 "use client";
 
+import { authFetch } from '@/lib/authFetch';
 import { useState, useEffect } from 'react';
 
 // Define the TypeScript structure for your notifications
@@ -22,7 +23,7 @@ export default function NotifyMan({ refreshTrigger = 0 }: NotifyManProps) {
   // 1. Fetch History Logic
   const fetchHistory = async () => {
     try {
-      const res = await fetch('/api/admin/notifications');
+      const res = await authFetch('/api/admin/notifications');
       if (res.ok) {
         const data = await res.json();
         setHistory(data.notifications);
@@ -39,7 +40,7 @@ export default function NotifyMan({ refreshTrigger = 0 }: NotifyManProps) {
     if (!confirm("Are you sure you want to delete this broadcast?")) return;
     
     try {
-      const res = await fetch(`/api/admin/notifications?id=${id}`, { method: 'DELETE' });
+      const res = await authFetch(`/api/admin/notifications?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
       if (res.ok) {
         // Instantly remove it from the screen without reloading
         setHistory((prevHistory) => prevHistory.filter(item => item.id !== id)); 
@@ -89,4 +90,4 @@ export default function NotifyMan({ refreshTrigger = 0 }: NotifyManProps) {
       )}
     </div>
   );
-}
+}
