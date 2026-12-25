@@ -127,9 +127,7 @@ export default function HomePage() {
       <header className="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-xl border-b border-slate-200/50 z-50 py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center md:justify-start">
           <Link href="/" className="flex items-center gap-2 group" aria-label="ArdayCaawiye Homepage">
-            <div className="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center group-hover:bg-blue-800 transition-colors shadow-md shadow-blue-700/20">
-              <BookOpen className="w-6 h-6 text-white" aria-hidden="true" />
-            </div>
+            <Image src="/ardaycaawiye.png" alt="" width={72} height={32} className="h-auto" />
             <span className="text-2xl font-black tracking-tight text-blue-900">ArdayCaawiye</span>
           </Link>
         </div>
@@ -522,9 +520,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
-                  <BookOpen className="w-5 h-5 text-white" aria-hidden="true" />
-                </div>
+                <Image src="/ardaycaawiye.png" alt="" width={72} height={32} className="h-auto" />
                 <span className="text-2xl font-black tracking-tight text-blue-900">ArdayCaawiye</span>
               </div>
               <p className="text-slate-500 font-medium leading-relaxed max-w-sm">

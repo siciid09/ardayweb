@@ -8,7 +8,8 @@ import {
 } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase"; 
-import { BookOpen, Sparkles, ArrowRight, AlertCircle } from "lucide-react";
+import Image from "next/image";
+import { Sparkles, ArrowRight, AlertCircle } from "lucide-react";
 
 export default function AuthPage() {
   const router = useRouter();
@@ -93,9 +94,7 @@ export default function AuthPage() {
           
           {/* Logo & Header */}
           <div className="mb-10">
-            <div className="w-12 h-12 bg-black rounded-2xl flex items-center justify-center mb-6 shadow-xl shadow-black/10">
-              <BookOpen className="w-6 h-6 text-white" />
-            </div>
+            <Image src="/ardaycaawiye.png" alt="ArdayCaawiye" width={112} height={50} className="mb-6 h-auto" />
             <h1 className="text-4xl sm:text-5xl font-black text-black tracking-tight mb-3">
               {isLogin ? "Welcome back." : "Join the elite."}
             </h1>
