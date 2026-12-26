@@ -350,3 +350,32 @@
   .home footer .brand {width:100%}
   .home .books div::after {inset-inline-start:15%;background-position:120% center}
 }
+
+/* Keep the OpenStax illustrations behind the guide labels and links. */
+.home #subjects .cards a {isolation:isolate}
+.home .cards .subject-art,.home .cards .subject-cover {
+  pointer-events:none;
+  position:absolute;
+  z-index:-1;
+}
+.home .cards .subject-art {
+  object-fit:cover;
+  opacity:.23;
+  mask-image:linear-gradient(black 12%,#0009 50%,transparent 88%);
+}
+.home .cards .subject-cover {
+  width:38%;
+  top:7%;
+  right:16%;
+  opacity:.24;
+  aspect-ratio:1;
+  border-radius:3% 8% 8% 3%;
+  transform:rotate(10deg);
+  box-shadow:-4px 4px 0 #fff,-6px 6px 0 #32357966,0 8px 16px #19135566;
+  mask-image:linear-gradient(black 64%,transparent);
+}
+.home #subjects .cards span {background:#ffffffe0}
+.home #subjects .cards p {color:#384562}
+@media(max-width:520px){
+  .home .cards .subject-cover {right:18%;top:9%;width:34%}
+}

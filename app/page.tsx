@@ -55,7 +55,16 @@ export default function Home(){
         {[0,1].map(i=><div key={i}>{["Mathematics","Biology","Physics","Chemistry","Past papers","Video lessons","Quiz Arena","Flashcards"].map(text=><span key={text}>{text}</span>)}</div>)}
       </div></section>
       <section className="wrap blocky" id="subjects"><div className="label">Free study guides</div><h2>What are you studying today?</h2>
-        <div className="cards">{guides.map(g=><Link href={"/study/"+g.slug} key={g.slug}><span>{g.symbol}</span><h3>{g.name}</h3><p>{g.title}</p><ArrowRight/></Link>)}</div>
+        <div className="cards">
+          {guides.map(g => <Link href={"/study/"+g.slug} key={g.slug}>
+            <Image className="subject-art" src={"/subjects/"+g.slug+".webp"} alt="" fill unoptimized/>
+            <Image className="subject-cover" src={"/subjects/"+g.slug+".svg"} alt="" width={112} height={112} unoptimized/>
+            <span>{g.symbol}</span>
+            <h3>{g.name}</h3>
+            <p>{g.title}</p>
+            <ArrowRight/>
+          </Link>)}
+        </div>
       </section>
       <section className="regions" id="regions">
         <div className="wrap blocky duo">
