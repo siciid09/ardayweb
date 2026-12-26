@@ -82,3 +82,76 @@
 @media(max-width:950px){.home nav{display:none}.home .cards{grid-template-columns:1fr 1fr}.home .split{gap:2%;grid-template-columns:1fr 1fr}.home .paper{padding:23px}.home .demo{margin:0 10px}.home .answers button{padding:9px;font-size:14px;gap:5px}.home .buttons{gap:18px}}
 @media(max-width:780px){.home .split,.home .faq,.home .tools{grid-template-columns:1fr}.home .split{padding:52px 0 66px;gap:60px}.home .demo{width:min(94%,450px);margin:auto}.home .hero h1{font-size:clamp(56px,13.6vw,78px)}.home .hero p{font-size:17px}.home .blocky{padding:54px 0}.home .star,.home .pencil{width:52px;height:52px}.home .star{left:-20px;top:-29px}.home .pencil{right:-20px}.home .brand{font-size:19px;gap:4px}.home .brand img{width:44px}.home header{min-height:68px}.home header .action{padding:10px 13px;font-size:13px}.home .account{gap:12px;font-size:13px}.home header .action svg{display:none}.home .cards{gap:12px}.home .cards a{padding:18px 14px}.home .cards h3{font-size:18px}.home .cards p,.home .buttons{font-size:14px}.home footer{flex-wrap:wrap;padding:20px 0}.home footer small{order:3;width:100%}.home .eyebrow{font-size:11px}.home .faq{gap:30px}.home .buttons .action{padding:14px 16px}}
 @media(max-width:410px){.home .brand{font-size:17px}.home .brand img{width:35px}.home .account{gap:8px}.home header .action{padding:9px}.home .cards{grid-template-columns:1fr}.home .paper{padding:19px}.home .answers{gap:7px}.home .answers button{font-size:13px;padding:8px 5px}.home .answers svg{display:none}}
+.home .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.home .intro{background:linear-gradient(105deg,#fafaff 20%,#efedff);overflow:hidden}
+.home .intro .duo{padding:44px 0 54px;grid-template-columns:1.12fr 1fr;gap:0}
+.home .intro img{width:105%;max-width:none;margin-left:-3%}
+.home .intro h1{font-size:clamp(48px,6.4vw,86px);line-height:1.04;letter-spacing:-.072em;margin:24px 0 30px}
+.home .intro em{color:#4c3cf0;font-size:1.06em}
+.home .intro em:after{color:#ffbe24;border-width:5px}
+.home .intro .eyebrow{color:#4836dd;font-size:12px;letter-spacing:1.3px}
+.home .intro .eyebrow i{background:#6851ff;box-shadow:0 0 0 5px #e6e1ff;margin-left:5px}
+.home .duo p{font-size:18px;max-width:500px}
+.home .duo .action{margin-top:26px}
+.home .intro .action{margin:0;box-shadow:0 7px 18px #4734e72b}
+.home .trial{display:flex;align-items:center;gap:8px}
+.home .trial svg{color:var(--blue)}
+.home #subjects h2,.home #tools h2{margin-bottom:38px}
+.home .cards a{position:relative;overflow:hidden}
+.home .cards span{display:grid;place-items:center;width:74px;height:74px;background:#ffffffa8;border-radius:26px;font-size:25px}
+.home .cards svg{position:absolute;top:9px;right:22px;transform:rotate(-40deg)}
+.home #practice .blocky{padding:0}
+.home #practice em{white-space:nowrap}
+.home .plan{border:1px solid #dedff2;border-radius:26px;padding:30px;box-shadow:0 15px 60px #1910530d}
+.home .durations{display:flex;background:#f1f2fc;padding:5px;border-radius:16px;margin-bottom:10px}
+.home .durations button{flex:1;font-weight:700;border-radius:12px;padding:12px 0}
+.home .durations [aria-pressed=true]{background:var(--blue);color:white}
+.home .task{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:19px 0;border-bottom:1px solid #e2e4f4;font-weight:600}
+.home .task span{width:22px;height:22px;flex:none;display:grid;place-items:center;border:2px solid #ccd0e0;border-radius:7px}
+.home .task[aria-pressed=true] span{background:#137e58;color:white;border-color:#137e58}
+.home .task b{margin-left:auto;white-space:nowrap;font-size:14px;color:#4638da}
+.home .plan p{font-size:14px;margin-top:18px}
+.home .papers{background:#fff5d5}
+.home .exam-sheet{position:relative;margin:12px 5%;padding:36px;background:white;transform:rotate(-3deg);box-shadow:6px 8px 0 #fcce53,0 12px 28px #43291314;border-radius:8px}
+.home .exam-sheet:before{content:"";position:absolute;top:-13px;left:35%;width:30%;height:32px;background:#bdb3ffbb;transform:rotate(6deg)}
+.home .exam-sheet .row{color:#5347d1;font-size:12px;letter-spacing:2px}
+.home .exam-sheet h3{margin:22px 0}
+.home .exam-sheet li{list-style:decimal inside;padding:9px 0;border-bottom:1px solid #dfe4ef}
+.home .deck{max-width:480px;width:100%;margin:auto}
+.home .flash{background:#d9f8ec;color:#103e38;display:flex;flex-direction:column;justify-content:space-between;text-align:left;width:100%;min-height:275px;padding:30px;border-radius:24px;gap:20px;box-shadow:0 8px 0 -2px #8edbc3,0 16px 0 -5px #c2eee3}
+.home .flash[aria-pressed=true]{background:#eee9ff;box-shadow:0 8px 0 -2px #beaef8,0 16px 0 -5px #e1dbff;color:#31226a}
+.home .flash strong{font-size:clamp(21px,2vw,28px);letter-spacing:-.04em;line-height:1.25}
+.home .flash span{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.home .deck .row{margin-top:28px;font-weight:700}
+.home .deck .row button{border:1px solid #d9dbee;border-radius:50%;padding:10px}
+.home #arena{background:radial-gradient(ellipse at 81% 60%,#443190,transparent 48%),#171339;color:white}
+.home #arena p{color:#e2dfff}
+.home #arena .label{color:#b7aaff}
+.home .match{display:flex;justify-content:center;align-items:center;isolation:isolate}
+.home .match div{background:#bfb5ff;color:#211850;border-radius:24px;transform:rotate(-9deg);width:42%;aspect-ratio:1;display:grid;justify-items:center;align-content:center;gap:12px;font-size:clamp(16px,2vw,22px);font-weight:800}
+.home .match div:last-child{transform:rotate(9deg);background:#ffda70}
+.home .match svg{width:42%;height:auto;stroke-width:1.6}
+.home .match b{background:white;color:#171339;border-radius:50%;padding:15px;z-index:1;margin:0 -15px;font-style:italic}
+@media(max-width:780px){
+.home .duo,.home .intro .duo{grid-template-columns:1fr;gap:36px}
+.home .intro .duo{padding:48px 0 16px;gap:24px}
+.home .intro h1{font-size:clamp(42px,12vw,72px);margin:18px 0 24px}
+.home .intro img{width:100%;max-width:440px;margin:auto}
+.home .duo p{font-size:16px}
+.home .intro .buttons{margin-top:24px;gap:16px}
+.home .trial svg{width:19px}
+.home .plan,.home .exam-sheet,.home .flash{padding:20px}
+.home .exam-sheet{order:2;margin:10px 2%}
+.home .task,.home .plan p,.home .task b{font-size:13px}
+.home .match{max-width:420px;margin:auto;width:100%;padding:18px 0}
+.home #practice .split{gap:44px}
+.home #practice h2{margin-bottom:16px}
+}
+@media(max-width:410px){
+.home .intro .action{padding:13px 11px}
+.home .intro .buttons{gap:12px;font-size:13px}
+.home .cards{grid-template-columns:1fr 1fr}
+.home .cards span{width:48px;height:48px;font-size:18px;border-radius:16px}
+.home .cards svg{right:12px;width:18px}
+.home .cards h3{font-size:16px}
+}

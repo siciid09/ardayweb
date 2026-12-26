@@ -16,7 +16,7 @@ export default function Practice() {
   const [subject, prompt, options, correct, explanation] = questions[step];
   const done = answer !== null;
   const last = step === questions.length - 1;
-  return <section className="paper" id="practice" aria-label="Sample quiz">
+  return <div className="paper" role="group" aria-label="Sample quiz">
     <div className="row"><strong><Zap size={18} fill="currentColor"/> Quick quiz</strong><small>{step + 1} / {questions.length}</small></div>
     <div className="meter">{questions.map(([name], i) => <i key={name} className={i <= step ? "filled" : ""}/>)}</div>
     <span className="tag">{subject}</span>
@@ -24,5 +24,5 @@ export default function Practice() {
     <div className="answers">{options.map((option,i) => <button key={option} disabled={done} className={done ? i === correct ? "right" : i === answer ? "wrong" : "" : ""} onClick={() => {choose(i); if(i === correct) setScore(score+1);}}><b>{"ABCD"[i]}</b>{option}{done && i === correct && <Check size={17}/>}</button>)}</div>
     <div aria-live="polite" className="feedback">{done ? <><b>{answer === correct ? "Correct! " : "Review this one. "}</b>{explanation}{last && <strong> Score {score}/{questions.length}</strong>}</> : "Choose an answer to see how it works."}</div>
     {done && <button className="action" onClick={() => {choose(null);setStep(last ? 0 : step+1);if(last)setScore(0);}}>{last ? <>Try again <RotateCcw/></> : <>Next question <ArrowRight/></>}</button>}
-  </section>;
+  </div>;
 }
