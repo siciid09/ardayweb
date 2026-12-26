@@ -1,8 +1,10 @@
 ﻿"use client";
 
-import { useEffect } from "react";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function HomeMotion() {
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
@@ -11,7 +13,7 @@ export default function HomeMotion() {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (preference.matches || target.matches(":focus-within")) continue;
+        if (target.closest(".home:has(.motion-toggle[aria-pressed=true])") || preference.matches || target.matches(":focus-within")) continue;
         const stagger = target.matches(".cards a, .tools article, .match > *")
           ? Array.from(target.parentElement!.children).indexOf(target) * 75 : 0;
         const side = target.matches(".match div:first-child") ? -18 :
@@ -36,5 +38,10 @@ export default function HomeMotion() {
       stop();
     };
   }, []);
-  return null;
+  return <button type="button" className="motion-toggle" aria-pressed={paused}
+    aria-label="Pause automatic motion" title={paused ? "Resume motion" : "Pause motion"}
+    onClick={() => setPaused(value => !value)}>
+    {paused ? <Play size={16} fill="currentColor"/> : <Pause size={16} fill="currentColor"/>}
+    <span>{paused ? "Resume" : "Pause"} motion</span>
+  </button>;
 }

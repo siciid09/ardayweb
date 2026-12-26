@@ -3,7 +3,7 @@ export const dynamic = "force-static";
 export function GET() {
   return new Response([
     "# ArdayCaawiye", "",
-    "> Exam preparation for Grade 8 and Form 4 students in Somalia and Somaliland. Public guides contain worked examples and practice questions.", "",
+    "> Exam preparation for students across East Africa, including Ethiopia, Somaliland and Somalia. Public guides contain worked examples and practice questions.", "",
     "## Public resources", "",
     "- [ArdayCaawiye](" + site + "/): Study tools, quiz and frequently asked questions.",
     ...guides.map(g => "- [" + g.name + "](" + site + "/study/" + g.slug + "): " + g.title),

@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, FileText, Swords, CirclePlay, Plus, Pencil, Star, Timer, Trophy, MessageCircle } from "lucide-react";
 import { StudyPlan, Flashcards } from "./StudyWidgets";
+import StudyHero from "./StudyHero";
 import HomeMotion from "./HomeMotion";
 import Practice from "./Practice";
 import { faq, guides, site } from "./study-data";
 import "./home.css";
 
-const title = "ArdayCaawiye | Grade 8 & Form 4 Exam Prep in Somalia and Somaliland";
-const description = "Prepare for Grade 8 and Form 4 exams with past papers, video lessons and practice quizzes. Try a free question or read a worked example from ArdayCaawiye.";
+const title = "ArdayCaawiye | Exam Prep & Study Guides for East Africa";
+const description = "Study for exams across East Africa, including Ethiopia, Somaliland and Somalia. Explore past papers, video lessons, free quizzes and worked examples.";
 const play = "https://play.google.com/store/apps/details?id=com.ardaycaawiye.app";
 export const metadata = {
   title, description, alternates:{canonical:"/"}, robots:{index:true,follow:true},
@@ -16,7 +17,7 @@ export const metadata = {
   twitter:{card:"summary_large_image",title,description,images:["/share.png"]},
 };
 const graph = {"@context":"https://schema.org","@graph":[
-  {"@type":"Organization","@id":site+"/#organization",name:"ArdayCaawiye",url:site,logo:site+"/icon.png"},
+  {"@type":"Organization","@id":site+"/#organization",name:"ArdayCaawiye",url:site,logo:site+"/icon.png",areaServed:["East Africa","Ethiopia","Somaliland","Somalia"]},
   {"@type":"WebSite",name:"ArdayCaawiye",url:site,description,publisher:{"@id":site+"/#organization"}},
   {"@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},
 ]};
@@ -35,12 +36,20 @@ export default function Home(){
     <main>
       <HomeMotion/>
       <section className="intro"><div className="wrap duo">
-        <div><div className="eyebrow"><i/>Grade 8 &amp; Form 4 exam prep</div>
-          <h1>Study smarter.<br/>Walk in <em>ready.</em></h1>
-          <p>Get ready for exams in Somalia and Somaliland with past papers, video lessons and quizzes matched to your grade.</p>
+        <div><div className="eyebrow"><i/>ArdayCaawiye &middot; Student hub</div>
+          <h1>Exam prep for<br/><em>East Africa.</em></h1>
+          <p>Studying in Ethiopia, Somaliland, Somalia or elsewhere in East Africa? Choose your grade and region to find past papers, video lessons and quizzes.</p>
           <div className="buttons"><Link className="action" href="/auth?signup=1">Start studying free <ArrowRight/></Link><a className="trial" href="#practice"><CirclePlay/> Try a quiz</a></div>
         </div>
-        <Image src="/study-hero.svg" width={620} height={530} loading="eager" unoptimized alt=""/>
+        <div className="art-stage">
+          <div className="orbit" aria-hidden="true"><i/><i/></div>
+          <StudyHero/>
+          <div className="formula" aria-hidden="true">a&sup2; + b&sup2; = c&sup2;</div>
+          <div className="wave" aria-hidden="true">{[0,1,2,3,4].map(n=><i key={n}/>)}</div>
+        </div>
+      </div>
+      <div className="ribbon" aria-hidden="true">
+        {[0,1].map(i=><div key={i}>{["Mathematics","Biology","Physics","Chemistry","Past papers","Video lessons","Quiz Arena","Flashcards"].map(text=><span key={text}>{text}</span>)}</div>)}
       </div></section>
       <section className="wrap blocky" id="subjects"><div className="label">Free study guides</div><h2>What are you studying today?</h2>
         <div className="cards">{guides.map(g=><Link href={"/study/"+g.slug} key={g.slug}><span>{g.symbol}</span><h3>{g.name}</h3><p>{g.title}</p><ArrowRight/></Link>)}</div>

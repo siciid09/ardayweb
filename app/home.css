@@ -85,7 +85,7 @@
 .home .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
 .home .intro{background:linear-gradient(105deg,#fafaff 20%,#efedff);overflow:hidden}
 .home .intro .duo{padding:44px 0 54px;grid-template-columns:1.12fr 1fr;gap:0}
-.home .intro img{width:105%;max-width:none;margin-left:-3%}
+
 .home .intro h1{font-size:clamp(48px,6.4vw,86px);line-height:1.04;letter-spacing:-.072em;margin:24px 0 30px}
 .home .intro em{color:#4c3cf0;font-size:1.06em}
 .home .intro em:after{color:#ffbe24;border-width:5px}
@@ -136,7 +136,7 @@
 .home .duo,.home .intro .duo{grid-template-columns:1fr;gap:36px}
 .home .intro .duo{padding:48px 0 16px;gap:24px}
 .home .intro h1{font-size:clamp(42px,12vw,72px);margin:18px 0 24px}
-.home .intro img{width:100%;max-width:440px;margin:auto}
+
 .home .duo p{font-size:16px}
 .home .intro .buttons{margin-top:24px;gap:16px}
 .home .trial svg{width:19px}
@@ -167,7 +167,7 @@
   .home .intro p { animation-delay: .16s }
   .home .intro .buttons { animation-delay: .24s }
   .home .intro em::after { transform-origin: left; animation: ac-draw .65s .42s ease-out backwards }
-  .home .intro img { animation: ac-float 4s ease-in-out }
+
   .home .action svg, .home .cards span, .home .tools svg, .home summary svg,
   .home .answers button, .home .deck .row button { transition: transform .28s, background-color .2s }
   .home .action:hover svg { transform: translateX(4px) }
@@ -180,11 +180,11 @@
   .home .flash { transition: background .4s, color .4s, box-shadow .4s; animation: ac-turn-back .44s ease-out }
   .home .flash[aria-pressed=true] { animation: ac-turn .44s ease-out }
   .home .deck .row button:hover { transform: scale(1.1); background: #efedff }
-  .home .demo:hover .star { animation: ac-spin .65s ease-in-out }
-  .home .demo:hover .pencil { animation: ac-write .45s ease-in-out 2 }
+
+
   @keyframes ac-rise { from { opacity: 0; translate: 0 14px } }
   @keyframes ac-draw { from { scale: 0 1 } }
-  @keyframes ac-float { 50% { translate: 0 -9px } }
+
   @keyframes ac-pop { 0% { scale: .8 } 55% { scale: 1.13 } }
   @keyframes ac-turn { 45% { transform: perspective(900px) rotateY(65deg) } }
   @keyframes ac-turn-back { 45% { transform: perspective(900px) rotateY(-65deg) } }
@@ -194,4 +194,90 @@
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before, .home *::after { transition: none !important; animation: none !important }
   .home .action:hover, .home .cards a:hover { transform: none }
+}
+
+/* East Africa hero and continuous motion */
+.home .intro {
+  position:relative; isolation:isolate; color:white; background:#151044;
+  background-image:radial-gradient(ellipse at 80% 42%,#5939d5 0%,transparent 52%),linear-gradient(125deg,#0b1037,#22155e);
+}
+.home .intro::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background-image:radial-gradient(#ffffff35 1px,transparent 1.4px);
+  background-size:24px 24px; mask-image:linear-gradient(100deg,transparent 12%,black);
+}
+.home .intro .duo { padding:56px 0 62px; grid-template-columns:1.08fr 1fr }
+.home .intro .eyebrow {color:#bfbbff;letter-spacing:2px}
+.home .intro .eyebrow i {background:#83ffcd;box-shadow:0 0 0 5px #83ffcd20}
+.home .intro h1 {font-size:clamp(48px,6.35vw,86px);line-height:1.08}
+.home .intro em {color:#a0ffdb;font-size:1.15em}
+.home .intro em::after {color:#a0ffdb;border-width:3px}
+.home .intro p {color:#dfdefa}
+.home .intro .action {background:#a0ffdb;color:#12103e;box-shadow:0 6px 30px #5af5c220}
+.home .intro .trial svg {color:#a0ffdb}
+.home .art-stage {position:relative;isolation:isolate}
+.home .hero-art {width:100%;display:block;overflow:visible}
+.home .hero-art .flight {stroke:#ddd9ff}
+.home .hero-art :is(.sound,.plane,.shine,.spark) {transform-box:fill-box;transform-origin:center}
+.home .orbit {position:absolute;width:92%;aspect-ratio:1;top:50%;left:50%;translate:-50% -50%;border:1px solid #d5ceff50;border-radius:50%;z-index:-1}
+.home .orbit i {position:absolute;width:14px;aspect-ratio:1;background:#a0ffdb;border-radius:50%;left:50%;top:0;translate:-50% -50%;box-shadow:0 0 22px #70ffca}
+.home .orbit i+i {top:100%;background:#ffe472;box-shadow:0 0 18px #ffe472}
+.home .formula,.home .wave {position:absolute;border:1px solid #ffffff57;border-radius:16px;background:#201653eb;box-shadow:0 8px 22px #160b5738}
+.home .formula {right:0;top:33%;padding:10px 16px;font:bold italic clamp(16px,1.6vw,23px) Georgia;rotate:7deg}
+.home .wave {left:4%;top:33%;display:flex;gap:4px;padding:12px 14px;rotate:-12deg}
+.home .wave i {width:4px;height:25px;background:#a0ffdb;border-radius:5px;scale:1 .45}
+.home .wave i:nth-child(even) {scale:1 .9}
+.home .ribbon,.home .ribbon div,.home .ribbon span {display:flex;align-items:center}
+.home .ribbon {background:#a0ffdb;color:#131040;overflow:hidden;padding:17px 0}
+.home .ribbon div {flex:none;min-width:100%;justify-content:space-around}
+.home .ribbon span {white-space:nowrap;font-size:19px;font-weight:750;letter-spacing:-.04em}
+.home .ribbon span::before {content:"\2733";margin:0 30px;font-size:24px;color:#4731c8}
+.home .motion-toggle {position:fixed;bottom:18px;right:18px;z-index:20;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;background:#151338ed;color:white;border:1px solid #ffffff60;padding:10px 15px;border-radius:40px;box-shadow:0 4px 22px #15133830}
+.home .motion-toggle:focus-visible {outline:3px solid #ffbf30;outline-offset:3px}
+.home footer {padding-bottom:56px}
+@media(max-width:780px){
+  .home .intro .duo {grid-template-columns:1fr;padding:44px 0 26px;gap:34px}
+  .home .intro h1 {font-size:clamp(42px,12vw,72px)}
+  .home .art-stage {width:min(98%,440px);margin:auto}
+  .home .intro .eyebrow {letter-spacing:1.2px}
+  .home .wave {gap:3px;padding:8px 10px;left:1%}
+  .home .wave i {height:19px;width:3px}
+  .home .formula {right:-1%;top:74%;padding:8px 11px}
+  .home .ribbon {padding:10px 0}
+  .home .ribbon span {font-size:16px}
+  .home .ribbon span::before {margin:0 18px}
+  .home .motion-toggle {bottom:12px;right:12px;padding:13px}
+  .home .motion-toggle span {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .home .brand img {animation:ac-logo 4s ease-in-out infinite}
+  .home .orbit {animation:ac-orbit 19s linear infinite}
+  .home .hero-art .flight {animation:ac-trail 3s linear infinite}
+  .home .hero-art .plane {animation:ac-plane 4.8s ease-in-out infinite}
+  .home .hero-art :is(.shine,.spark),.home .star {animation:ac-twinkle 3.6s ease-in-out infinite}
+  .home .hero-art .spark {animation-delay:-1.8s}
+  .home .hero-art .sound,.home .wave i {animation:ac-beat .65s ease-in-out infinite alternate}
+  .home .wave i:nth-child(2) {animation-delay:-.4s}
+  .home .wave i:nth-child(3) {animation-delay:-.75s}
+  .home .wave i:nth-child(4) {animation-delay:-.2s}
+  .home .wave i:nth-child(5) {animation-delay:-.95s}
+  .home .formula,.home .wave,.home .cards span,.home .match svg {animation:ac-bob 4.4s ease-in-out infinite}
+  .home .wave,.home .cards a:nth-child(even) span,.home .match div:last-child svg {animation-delay:-2.2s}
+  .home .pencil {animation:ac-write 2.4s ease-in-out infinite}
+  .home .ribbon div {animation:ac-ticker 36s linear infinite}
+  .home .intro .eyebrow i,.home .match b {animation:ac-pulse 2.8s ease-in-out infinite}
+  .home:has(.motion-toggle[aria-pressed=true]) :is(.brand img,.orbit,.flight,.plane,.shine,.spark,.star,.sound,.wave i,.formula,.wave,.cards span,.match svg,.pencil,.ribbon div,.eyebrow i,.match b) {animation-play-state:paused}
+  @keyframes ac-logo {0%,65%,100%{transform:translateY(0) rotate(0)} 78%{transform:translateY(-4px) rotate(-7deg)} 89%{transform:translateY(1px) rotate(3deg)}}
+  @keyframes ac-orbit {to{rotate:360deg}}
+  @keyframes ac-trail {to{stroke-dashoffset:-85}}
+  @keyframes ac-plane {50%{transform:translate(-23px,15px) rotate(-12deg)}}
+  @keyframes ac-twinkle {50%{scale:1.16;rotate:15deg}}
+  @keyframes ac-beat {from{scale:1 .3}to{scale:1 1}}
+  @keyframes ac-bob {50%{translate:0 -9px}}
+  @keyframes ac-ticker {to{transform:translateX(-100%)}}
+  @keyframes ac-pulse {50%{box-shadow:0 0 0 10px #90ffd620;scale:1.08}}
+}
+@media (prefers-reduced-motion:reduce){
+  .home .motion-toggle,.home .ribbon div+div {display:none}
+  .home .ribbon div {width:100%;flex-wrap:wrap;justify-content:center}
 }

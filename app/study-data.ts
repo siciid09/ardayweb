@@ -6,7 +6,7 @@ export const guides = [
   {slug:"chemistry",name:"Chemistry",symbol:"H₂O",title:"Balancing chemical equations",intro:"A balanced equation has the same number of atoms of each element on both sides. Change the numbers in front of formulas and leave the small numbers within each formula alone.",example:"Balance H₂ + O₂ → H₂O",steps:["Count oxygen atoms. There are two on the left and one on the right.","Put 2 before H₂O. The right side now has four hydrogen atoms.","Put 2 before H₂. The result is 2H₂ + O₂ → 2H₂O."],practice:"Balance N₂ + H₂ → NH₃.",answer:"N₂ + 3H₂ → 2NH₃. Both sides contain two nitrogen atoms and six hydrogen atoms."},
 ];
 export const faq = [
-  ["Who is ArdayCaawiye for?", "ArdayCaawiye helps students in Somalia and Somaliland prepare for school exams, including Grade 8 and Form 4. Choose your region and grade during setup to find relevant materials."],
+  ["Who is ArdayCaawiye for?", "ArdayCaawiye helps students across East Africa, including Ethiopia, Somaliland and Somalia, prepare for school exams. Choose your grade and region during setup. Available materials vary by location and grade, including Grade 8 and Form 4."],
   ["Can I study for free?", "You can try the quiz and read every guide on this page without an account. Creating an account is free. Some lessons and exam materials require ArdayCaawiye Pro."],
   ["How do I find past exam papers?", "Sign in, choose your grade and region, then open Exams from your dashboard. Select a subject and look for the paper you want. Availability varies by grade and region."],
   ["Can I use ArdayCaawiye on my phone?", "Yes. Open the site in your mobile browser or use the Android app. You can also sign in from a computer."],
