@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+﻿import { breadcrumbs, organization, website } from "../../public-schema";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides, site } from "../../study-data";
 import "../../home.css";
@@ -17,12 +18,17 @@ export async function generateMetadata(props:Props){
 }
 export default async function Guide(props:Props){
   const g=await guide(props);
-  const schema={"@context":"https://schema.org","@type":"LearningResource",name:g.title,description:g.intro,about:g.name,learningResourceType:"Study guide",url:site+"/study/"+g.slug,inLanguage:"en"};
+  const url = site + "/study/" + g.slug;
+  const schema={"@context":"https://schema.org","@graph":[organization, website, breadcrumbs(g.title,url), {"@type":"LearningResource",name:g.title,description:g.intro,about:g.name,learningResourceType:"Study guide",url,inLanguage:"en",publisher:{"@id":organization["@id"]},isPartOf:{"@id":website["@id"]}}]};
   return <main className="home guide"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><article>
     <Link href="/#subjects">← ArdayCaawiye study guides</Link>
     <div className="label">{g.name} revision</div><h1>{g.title}</h1><p>{g.intro}</p>
     <h2>Worked example</h2><strong>{g.example}</strong><ol>{g.steps.map(s=><li key={s}>{s}</li>)}</ol>
     <h2>Your turn</h2><p>{g.practice}</p><details><summary>Check your answer +</summary><p>{g.answer}</p></details>
     <Link className="action" href="/#practice">Try the quick quiz →</Link>
+    <nav className="guide-links" aria-label="Related study guides">
+      {guides.filter(other=>other.slug!==g.slug).map(other=><Link key={other.slug} href={"/study/"+other.slug}>{other.name}</Link>)}
+      <Link href="/about">About us</Link>
+    </nav>
   </article></main>
 }

@@ -1,4 +1,6 @@
-﻿import Image from "next/image";
+﻿import { PublicHeader, PublicFooter } from "./components/PublicChrome";
+import { organization, website } from "./public-schema";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, FileText, Swords, CirclePlay, Plus, Pencil, Star, Timer, Trophy, Download, MapPin, Check, MessageCircle } from "lucide-react";
 import { StudyPlan, Flashcards, SpeedLab } from "./StudyWidgets";
@@ -17,8 +19,8 @@ export const metadata = {
   twitter:{card:"summary_large_image",title,description,images:["/share.png"]},
 };
 const graph = {"@context":"https://schema.org","@graph":[
-  {"@type":"Organization","@id":site+"/#organization",name:"ArdayCaawiye",url:site,logo:site+"/icon.png",areaServed:["East Africa","Ethiopia","Somaliland","Somalia"]},
-  {"@type":"WebSite",name:"ArdayCaawiye",url:site,description,publisher:{"@id":site+"/#organization"}},
+  organization, { ...website, description },
+  { "@type": "WebPage", url: site + "/", name: title, description, isPartOf: { "@id": website["@id"] }, about: { "@id": organization["@id"] } },
   {"@type":"MobileApplication",name:"ArdayCaawiye",operatingSystem:"Android",applicationCategory:"EducationalApplication",installUrl:play,image:site+"/icon.png"},
   {"@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))},
 ]};
@@ -29,11 +31,11 @@ const tools = [
   [Swords,"Quiz Arena","Challenge another student to a quiz and practise recalling answers under pressure."],
 ] as const;
 
-function Brand(){return <Link className="brand" href="/"><Image src="/ardaycaawiye.png" alt="" width={60} height={27} loading="eager"/>ArdayCaawiye</Link>}
+
 export default function Home(){
   return <div className="home">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(graph)}}/>
-    <header className="wrap row"><Brand/><nav><a href="#subjects">Subjects</a><a href="#practice">Quick quiz</a><a href="#download">Download app</a><a href="#faq">FAQs</a></nav><div className="row account"><Link href="/auth">Sign in</Link><Link className="action" href="/auth?signup=1">Get started <ArrowRight/></Link></div></header>
+    <PublicHeader/>
     <main>
       <HomeMotion/>
       <section className="intro"><div className="wrap duo">
@@ -136,6 +138,6 @@ export default function Home(){
       <section className="wrap blocky faq" id="faq"><div><div className="label">FAQs</div><h2>Before you start</h2><a href="https://wa.me/252633227084"><MessageCircle size={20}/> Ask us on WhatsApp</a></div><div>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus/></summary><p>{a}</p></details>)}</div></section>
       <section className="hero closing"><div className="wrap blocky"><h2>Ready for your first study session?</h2><p>Choose your grade and region to find your next paper.</p><div className="buttons"><Link className="action yellow" href="/auth?signup=1">Create a free account <ArrowRight/></Link><a href={play}>Get the Android app ↗</a></div></div></section>
     </main>
-    <footer className="wrap row"><Brand/><small>© {new Date().getFullYear()} ArdayCaawiye</small><a href="#practice">Try the quiz ↑</a></footer>
+    <PublicFooter/>
   </div>
 }

@@ -335,3 +335,18 @@
   .home .intro .buttons {font-size:12px;gap:9px}
   .home .intro .trial {gap:4px}
 }
+.home .books div {position:relative;isolation:isolate;overflow:hidden}
+.home .books div::after {
+  content:"";position:absolute;inset:0 0 0 25%;z-index:-1;pointer-events:none;
+  background:url("/textbooks.svg") right center / auto 150% no-repeat;
+  opacity:.19;mask-image:linear-gradient(to right,transparent,#000 80%);
+}
+.home .books div:nth-child(2)::after {background-image:url("/revision-guides.svg")}
+.home .books div:nth-child(3)::after {background-image:url("/study-notes.svg")}
+.home.guide .guide-links {display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:36px;padding-top:24px;border-top:1px solid #dee2f3;color:#3213ca;font-size:16px}
+@media(max-width:780px){
+  .home header .action span {display:none}
+  .home footer.wrap {padding-bottom:62px}
+  .home footer .brand {width:100%}
+  .home .books div::after {inset-inline-start:15%;background-position:120% center}
+}

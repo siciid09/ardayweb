@@ -1,0 +1,32 @@
+.about .about-cover {
+  position:relative; isolation:isolate; overflow:hidden; text-align:center;
+  color:white; background:var(--brand); padding:clamp(68px,9vw,130px) 0;
+}
+.about-cover::before,.about-cover::after {
+  content:""; position:absolute; z-index:-1; width:43vw; aspect-ratio:1;
+  border-radius:50%; border:1px solid #ffffff38;
+  box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff0b,0 0 0 120px #ffffff09;
+}
+.about-cover::before {left:-29%;top:-30%}
+.about-cover::after {right:-29%;bottom:-50%}
+.about .about-cover .label {color:white;letter-spacing:3px}
+.about .about-cover h1 {font-size:clamp(30px,6.6vw,93px);margin:28px auto;line-height:1.16}
+.about .about-cover em {color:white;font-size:1.03em}
+.about .about-cover em::after {display:none}
+.about .about-cover p {color:#f0edff;font-size:clamp(17px,2vw,22px);font-weight:500}
+.about .student-note,.about .habits article {padding:clamp(24px,3vw,42px);border-radius:26px;background:#eeecff}
+.about .student-note {background:linear-gradient(135deg,#edf0ff,#f4eaff);border:1px solid #e4e0fd}
+.about .student-note>svg,.about .habits article>svg {margin-bottom:24px;color:var(--purple)}
+.about .student-note a,.about .habits a {display:inline-flex;align-items:center;gap:8px;color:#331dc9;font-weight:700;padding-top:22px}
+.about .habits {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.about .habits article {background:white;display:flex;flex-direction:column}
+.about .habits p {flex:1}
+.about .places li {display:flex;align-items:center;gap:20px;font-size:clamp(21px,2vw,30px);font-weight:750;letter-spacing:-.04em;padding:18px 0;border-bottom:1px solid #dedff7}
+.about .places svg {color:var(--blue)}
+@media(max-width:850px){.about .habits{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  .about .about-cover::before,.about .about-cover::after{animation:about-drift 10s ease-in-out infinite alternate}
+  .about:has(.motion-toggle[aria-pressed=true]) .about-cover::before,
+  .about:has(.motion-toggle[aria-pressed=true]) .about-cover::after{animation-play-state:paused}
+  @keyframes about-drift{to{scale:1.18;translate:0 -5%}}
+}

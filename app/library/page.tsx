@@ -261,12 +261,17 @@ export default function LibraryPage() {
               <button 
                 key={book.id} 
                 onClick={() => handleReadBook(book.id, book.pdfUrl)}
-                className="bg-white rounded-[24px] p-3 shadow-sm border border-slate-200 hover:shadow-2xl hover:-translate-y-2 hover:border-indigo-300 transition-all duration-300 group text-left flex flex-col h-full"
+                className="relative isolate overflow-hidden bg-white rounded-[24px] p-3 shadow-sm border border-slate-200 hover:shadow-2xl hover:-translate-y-2 hover:border-indigo-300 transition-all duration-300 group text-left flex flex-col h-full"
               >
+                <img
+                  src={book.coverImageUrl || "/textbooks.svg"}
+                  alt="" loading="lazy" aria-hidden="true"
+                  className={"absolute inset-0 -z-10 size-full object-cover " + (book.coverImageUrl ? "opacity-[0.07]" : "invert opacity-[0.06]")}
+                />
                 {/* Book Cover */}
-                <div className="aspect-[3/4] bg-slate-100 rounded-xl mb-4 overflow-hidden relative shadow-sm border border-slate-100">
+                <div className="w-full aspect-[3/4] bg-slate-100 rounded-xl mb-4 overflow-hidden relative shadow-sm border border-slate-100">
                   {book.coverImageUrl ? (
-                    <img src={book.coverImageUrl} alt={book.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <img src={book.coverImageUrl} alt={book.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-50">
                       <Book className="w-12 h-12 text-indigo-200 mb-2" />
@@ -284,7 +289,7 @@ export default function LibraryPage() {
                 {/* Book Details */}
                 <div className="px-1 flex flex-col flex-1">
                   <h3 className="font-extrabold text-slate-800 text-base leading-tight line-clamp-2 group-hover:text-indigo-600 transition-colors mb-1">{book.title}</h3>
-                  <p className="text-xs font-bold text-slate-400 mb-3 truncate">{book.author}</p>
+                  <p className="text-xs font-bold text-slate-600 mb-3 truncate">{book.author}</p>
                   
                   {/* Badges */}
                   <div className="flex items-center gap-2 mt-auto">

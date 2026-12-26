@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" stroke="white" stroke-width="4" stroke-linejoin="round" fill="none">
+  <g transform="rotate(12 175 70)">
+    <path d="M45 14H250Q264 14 264 28V54H45Q25 34 45 14ZM62 54H289V94H62Q41 74 62 54ZM28 94H242V134H28Q7 114 28 94Z" fill="white" fill-opacity=".28"/>
+    <path d="M70 14V54M81 14V54M90 54V94M101 54V94M55 94V134M66 94V134M208 14V54M223 54V94M199 94V134M109 32H178M132 73H195M93 114H169"/>
+    <path d="M148 128V159L159 149L170 159V128Z" fill="white"/>
+  </g>
+</svg>
