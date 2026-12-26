@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword 
@@ -12,10 +12,15 @@ import Image from "next/image";
 import { Sparkles, ArrowRight, AlertCircle } from "lucide-react";
 
 export default function AuthPage() {
+  return <Suspense><AuthForm /></Suspense>;
+}
+
+function AuthForm() {
+  const params = useSearchParams();
   const router = useRouter();
 
   // Mode Toggle
-  const [isLogin, setIsLogin] = useState(true);
+  const [isLogin, setIsLogin] = useState(params.get("signup") !== "1");
 
   // Form State
   const [email, setEmail] = useState("");
