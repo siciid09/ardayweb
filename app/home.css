@@ -155,3 +155,43 @@
 .home .cards svg{right:12px;width:18px}
 .home .cards h3{font-size:16px}
 }
+
+/* Keep all content visible without JavaScript or motion. */
+.home .plan-track { margin-top: 20px; background: #efeffb; height: 6px; border-radius: 8px; overflow: hidden }
+.home .plan-track i { display: block; height: 100%; background: #168661; transform-origin: left }
+@media (prefers-reduced-motion: no-preference) {
+  .home .intro .eyebrow, .home .intro h1, .home .intro p, .home .intro .buttons {
+    animation: ac-rise .65s cubic-bezier(.18,.8,.25,1) backwards;
+  }
+  .home .intro h1 { animation-delay: .08s }
+  .home .intro p { animation-delay: .16s }
+  .home .intro .buttons { animation-delay: .24s }
+  .home .intro em::after { transform-origin: left; animation: ac-draw .65s .42s ease-out backwards }
+  .home .intro img { animation: ac-float 4s ease-in-out }
+  .home .action svg, .home .cards span, .home .tools svg, .home summary svg,
+  .home .answers button, .home .deck .row button { transition: transform .28s, background-color .2s }
+  .home .action:hover svg { transform: translateX(4px) }
+  .home .cards a:hover span, .home .tools article:hover svg { transform: rotate(7deg) scale(1.06) }
+  .home .answers button:enabled:hover { transform: translateY(-2px) }
+  .home .plan-track i { transition: transform .45s cubic-bezier(.2,.7,.3,1) }
+  .home .meter .filled { transform-origin: left; animation: ac-draw .45s ease-out }
+  .home .task svg, .home .answers .right b, .home .result { animation: ac-pop .42s ease-out }
+  .home .paper h2, .home details[open] p, .home .flash strong { animation: ac-rise .35s ease-out }
+  .home .flash { transition: background .4s, color .4s, box-shadow .4s; animation: ac-turn-back .44s ease-out }
+  .home .flash[aria-pressed=true] { animation: ac-turn .44s ease-out }
+  .home .deck .row button:hover { transform: scale(1.1); background: #efedff }
+  .home .demo:hover .star { animation: ac-spin .65s ease-in-out }
+  .home .demo:hover .pencil { animation: ac-write .45s ease-in-out 2 }
+  @keyframes ac-rise { from { opacity: 0; translate: 0 14px } }
+  @keyframes ac-draw { from { scale: 0 1 } }
+  @keyframes ac-float { 50% { translate: 0 -9px } }
+  @keyframes ac-pop { 0% { scale: .8 } 55% { scale: 1.13 } }
+  @keyframes ac-turn { 45% { transform: perspective(900px) rotateY(65deg) } }
+  @keyframes ac-turn-back { 45% { transform: perspective(900px) rotateY(-65deg) } }
+  @keyframes ac-spin { to { rotate: 1turn } }
+  @keyframes ac-write { 50% { translate: -7px 4px; rotate: -9deg } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home *, .home *::before, .home *::after { transition: none !important; animation: none !important }
+  .home .action:hover, .home .cards a:hover { transform: none }
+}

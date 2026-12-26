@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, FileText, Swords, CirclePlay, Plus, Pencil, Star, Timer, Trophy, MessageCircle } from "lucide-react";
 import { StudyPlan, Flashcards } from "./StudyWidgets";
+import HomeMotion from "./HomeMotion";
 import Practice from "./Practice";
 import { faq, guides, site } from "./study-data";
 import "./home.css";
@@ -32,6 +33,7 @@ export default function Home(){
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(graph)}}/>
     <header className="wrap row"><Brand/><nav><a href="#subjects">Subjects</a><a href="#practice">Quick quiz</a><a href="#plan">Study plan</a><a href="#faq">FAQs</a></nav><div className="row account"><Link href="/auth">Sign in</Link><Link className="action" href="/auth?signup=1">Get started <ArrowRight/></Link></div></header>
     <main>
+      <HomeMotion/>
       <section className="intro"><div className="wrap duo">
         <div><div className="eyebrow"><i/>Grade 8 &amp; Form 4 exam prep</div>
           <h1>Study smarter.<br/>Walk in <em>ready.</em></h1>

@@ -18,6 +18,7 @@ export function StudyPlan() {
         setComplete(complete.includes(i) ? complete.filter(n=>n!==i) : [...complete,i])}>
         <span>{complete.includes(i) && <Check size={16}/>}</span>{task}<b>{unit * (i===1 ? 3 : 1)} min</b>
       </button>)}
+    <div className="plan-track" aria-hidden="true"><i style={{transform: "scaleX(" + complete.length/3 + ")"}}/></div>
     <p aria-live="polite">{complete.length===3 ? "Session complete! Take a break." : complete.length+" of 3 steps complete"}</p>
   </div>
 }
@@ -33,7 +34,7 @@ export function Flashcards() {
   return <div className="deck">
     <button className="flash" aria-pressed={revealed} onClick={()=>reveal(!revealed)}>
       <span>{card.name} · {revealed ? "Answer" : "Question"}</span>
-      <strong aria-live="polite">{revealed ? card.answer : card.practice}</strong>
+      <strong key={index} aria-live="polite">{revealed ? card.answer : card.practice}</strong>
       <span><RotateCcw size={16}/>{revealed ? "See question" : "Reveal answer"}</span>
     </button>
     <div className="row"><button aria-label="Previous card" onClick={()=>move(-1)}><ArrowLeft/></button>
