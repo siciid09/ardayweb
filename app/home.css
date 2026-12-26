@@ -360,19 +360,19 @@
 }
 .home .cards .subject-art {
   object-fit:cover;
-  opacity:.23;
-  mask-image:linear-gradient(black 12%,#0009 50%,transparent 88%);
+  opacity:.56;
+  mask-image:linear-gradient(black 23%,#0008 47%,transparent 69%);
 }
 .home .cards .subject-cover {
   width:38%;
   top:7%;
   right:16%;
-  opacity:.24;
+  opacity:.78;
   aspect-ratio:1;
   border-radius:3% 8% 8% 3%;
   transform:rotate(10deg);
   box-shadow:-4px 4px 0 #fff,-6px 6px 0 #32357966,0 8px 16px #19135566;
-  mask-image:linear-gradient(black 64%,transparent);
+  mask-image:linear-gradient(black 80%,transparent);
 }
 .home #subjects .cards span {background:#ffffffe0}
 .home #subjects .cards p {color:#384562}
