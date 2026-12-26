@@ -41,3 +41,21 @@ export function Flashcards() {
     {index+1} / {guides.length}<button aria-label="Next card" onClick={()=>move(1)}><ArrowRight/></button></div>
   </div>
 }
+
+export function SpeedLab() {
+  const [distance, setDistance] = useState(120);
+  const [hours, setHours] = useState(2);
+  const speed = distance / hours;
+  return <div className="plan speed-lab">
+    <output aria-live="polite">{Number(speed.toFixed(1))} km/h</output>
+    <p>Average speed = {distance} km ÷ {hours} h</p>
+    <label>Distance <b>{distance} km</b>
+      <input type="range" min="30" max="240" step="10" value={distance}
+        onChange={event=>setDistance(Number(event.target.value))}/>
+    </label>
+    <label>Travel time <b>{hours} h</b>
+      <input type="range" min="1" max="6" value={hours}
+        onChange={event=>setHours(Number(event.target.value))}/>
+    </label>
+  </div>;
+}
